@@ -3,7 +3,7 @@
 # MediQueue 🏥
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](requirements.txt)
-[![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)](#-running-it)
+[![Tests](https://img.shields.io/badge/tests-23%20passing-brightgreen)](#-running-it)
 [![ML](https://img.shields.io/badge/model-RandomForestRegressor-orange)](#-tech-stack)
 [![UN SDG 3](https://img.shields.io/badge/UN%20SDG%203-Good%20Health%20%26%20Well--Being-4C9F38)](#-why-un-sdg-3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -70,7 +70,7 @@ Open `screenshots/dashboard.html` after the demo for the visual dashboard.
 
 ```bash
 TMPDIR=/tmp/pytest-tmp python3 -m pytest -q
-# 18 passed — triage ordering + fairness cap, predictor sanity,
+# 23 passed — triage ordering + fairness cap, predictor sanity,
 # DB lifecycle, and a full simulated clinic day with consistent stats
 ```
 
@@ -106,7 +106,7 @@ mediqueue/
 │   ├── predictor.py  # RandomForestRegressor training/prediction + synthetic data
 │   ├── simulate.py   # clinic-day engine: arrivals, service, SMS alerts
 │   └── dashboard.py  # matplotlib charts + HTML dashboard
-├── tests/test_mediqueue.py   # 18 real tests
+├── tests/test_mediqueue.py   # 23 real tests
 ├── data/synthetic_history.csv  # bundled synthetic dataset (regenerable)
 ├── screenshots/      # hero banner + real demo outputs
 ├── requirements.txt

@@ -7,7 +7,7 @@ import pytest
 
 from mediqueue.db import QueueDB
 from mediqueue.predictor import WaitPredictor, generate_synthetic_data
-from mediqueue.simulate import simulate_day
+from mediqueue.simulate import fmt, simulate_day, sms
 from mediqueue.triage import (MAX_CONSECUTIVE_URGENT, SERVICE_TIME, pick_next,
                               predict_service_time)
 
@@ -177,3 +177,19 @@ def test_simulation_respects_fairness_cap(day_result):
 def test_simulation_mae_is_reasonable(day_result):
     _, stats = day_result
     assert stats["mae_minutes"] < 25  # model should beat a dumb baseline
+
+
+# --- clock / alert formatting ----------------------------------------------
+def test_fmt_renders_minutes_since_midnight_as_hh_mm():
+    assert fmt(0) == "00:00"
+    assert fmt(8 * 60 + 5) == "08:05"   # zero-padded hour and minute
+    assert fmt(17 * 60) == "17:00"      # clinic close
+    assert fmt(23 * 60 + 59) == "23:59"
+
+
+def test_sms_alert_names_ticket_category_and_waits(capsys):
+    sms("T019", "followup", minutes_left=7.4, predicted=3.2)
+    out = capsys.readouterr().out
+    assert "T019" in out and "followup" in out
+    assert "your turn in ~7 min" in out
+    assert "predicted wait was 3 min" in out
